@@ -29,12 +29,15 @@ formulari.addEventListener("submit", async (event) => {
     isbnInput.textContent = "";
     titolInput.textContent = "";
 
-    await obtenirLlibres();
+    llistaLlibres.innerHTML = "";
+
+    obtenirLlibres();
 });
 
 
 async function obtenirLlibres(){
     try{
+        
         let resposta = await fetch(URL);
 
         if(!resposta.ok){
@@ -43,12 +46,17 @@ async function obtenirLlibres(){
 
         let llibres = await resposta.json();
 
+
         for(let llibre of llibres){
             let li = document.createElement('li');
             li.innerHTML = `
                 <span><b>ISBN:</b> ${llibre.isbn}</span>
                 <b>Títol:</b> ${llibre.title}
+                   
             `;
+            li.innerHTML += llibre.available = 1 ? `<button>Agafar</button>` : `<button>No disponible</button>`;
+            li.innerHTML += `<button onclick="eliminarLlibre(llibre.id)>Eliminar</button>`;
+
             llibre = {
                 'isbn': llibre.isbn,
                 'titol': llibre.title,
@@ -78,6 +86,21 @@ async function crearLlibre(llibre) {
     console.error('Error en crear llibre:', error);
     throw error;
   }
+}
+
+async function eliminarLlibre(id) {
+    try{
+        const resposta = await fetch(URL += `/` + id,{
+            method: 'DELETE',
+        }) 
+        if(!resposta.ok){
+            throw new Error(`Error HTTP: ${resposta.status}`);
+        }
+        let data = resp.json();
+        
+    }catch(err){
+        throw err;
+    }
 }
 
 
