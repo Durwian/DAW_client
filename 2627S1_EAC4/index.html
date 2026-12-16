@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>EAC 4 | Biblioteca</title>
     <link rel="stylesheet" href="./style.css">
-    <script src="./script.js"></script>
+    
 </head>
 <body>
 	<main>
@@ -21,30 +21,14 @@
 				<p class="hint">ISBN de 10 o 13 caràcters.</p>
 			</div>
 			<div class="field">
-				<label for="titol">Títol del llibre</label>
-				<input id="titol" name="titol" type="text" placeholder="Escriu el títol" required>
+				<label for="title">Títol del llibre</label>
+				<input id="title" name="title" type="text" placeholder="Escriu el títol" required>
 			</div>
 			<button type="submit" id="btnAfegir">Afegir al catàleg</button>
 			<p id="message" role="status" aria-live="polite"></p>
 		</form>
+		<ul id="llibreria"></ul>
+		<script src="./script.js"></script>
 	</main>
-	<script>
-		document.getElementById('book-form').addEventListener('submit', function (event) {
-			event.preventDefault();
-			const isbn = document.getElementById('isbn').value.trim().replace(/[\s-]/g, '');
-			const title = document.getElementById('title').value.trim();
-			const message = document.getElementById('message');
-
-			if (!/^(?:\d{9}[\dXx]|\d{13})$/.test(isbn)) {
-				message.textContent = 'L’ISBN ha de tenir 10 o 13 caràcters.';
-				message.style.color = '#a33b32';
-				return;
-			}
-
-			message.style.color = '#286044';
-			message.textContent = `El llibre «${title}» s’ha afegit al catàleg.`;
-			this.reset();
-		});
-	</script>
 </body>
 </html>
