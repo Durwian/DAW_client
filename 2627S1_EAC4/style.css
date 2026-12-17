@@ -23,12 +23,7 @@ main {
     box-shadow: 0 16px 40px rgb(34 62 45 / 9%);
 }
 
-.symbol {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.eyebrow {
+.seccio {
     margin: 0 0 8px;
     color: #4b47be;
     font-size: 12px;
@@ -80,7 +75,6 @@ input:focus {
     font-size: 12px;
 }
 
-/* Zona de scroll dels llibres */
 .catalog-scroll {
     max-height: 500px;
     border: 1px solid #e3e9e3;
@@ -93,15 +87,23 @@ input:focus {
     padding: 12px;
 }
 
-button:hover {
-    background: #1d344d;
+
+#missatge {
+    min-height: 20px;
+    color: #5f1a21;
+    font-size: 14px;
+    display: none;
+    background-color: #e3a3a9;
+    border-radius: 5px;
+    text-align: center;
 }
 
-#message {
-    min-height: 20px;
-    margin: 14px 0 0;
-    color: #286044;
-    font-size: 14px;
+#totals{
+    display: block;
+}
+
+.noDisponible {
+    background: #718078 !important;
 }
 
 @media (max-width: 480px) {

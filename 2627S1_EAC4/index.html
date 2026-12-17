@@ -11,12 +11,12 @@
 <body>
 	
 <main>
+    <div id="missatge"><b>Sense connexió!</b> <p>Torna-ho a provar quan tiguis connexió.</p></div>
     <div class="row g-4 align-items-start">
 
         <!-- COLUMNA ESQUERRA: FORMULARI -->
         <section class="col-12 col-md-5">
-            <div class="symbol" aria-hidden="true">📚</div>
-            <p class="eyebrow">Biblioteca · Catàleg</p>
+            <p class="seccio">Biblioteca · Catàleg</p>
             <h1>Afegir un llibre</h1>
             <p class="description">
                 Introdueix les dades del llibre per incorporar-lo al catàleg.
@@ -35,20 +35,23 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100" id="btnAfegir"> Afegir al catàleg </button>
-                <p id="message" role="status" aria-live="polite"></p>
+                
             </form>
+            <p id="totals" class="mt-5"></p>
         </section>
 
         <!-- COLUMNA DRETA: LLIBRES -->
         <section class="col-12 col-md-7">
-            <h2 class="h4 mb-3">Llibres disponibles</h2>
+            <h2 class="h4 mb-3">Llibres de la biblioteca</h2>
 
             <div class="catalog-scroll overflow-auto">
                 <ul class="list-unstyled mb-0" id="llibreria"></ul>
             </div>
+            
         </section>
 
     </div>
+    
 
     <script src="./script.js"></script>
 </main>
