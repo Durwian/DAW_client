@@ -4,31 +4,53 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>EAC 4 | Biblioteca</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="./style.css">
     
 </head>
 <body>
-	<main>
-		<div class="symbol" aria-hidden="true">📚</div>
-		<p class="eyebrow">Biblioteca · Catàleg</p>
-		<h1>Afegir un llibre</h1>
-		<p class="description">Introdueix les dades del llibre per incorporar-lo al catàleg.</p>
+	
+<main>
+    <div class="row g-4 align-items-start">
 
-		<form id="book-form">
-			<div class="field">
-				<label for="isbn">ISBN</label>
-				<input id="isbn" name="isbn" type="text" placeholder="Ex.: 9788499301234" autocomplete="off" required>
-				<p class="hint">ISBN de 10 o 13 caràcters.</p>
-			</div>
-			<div class="field">
-				<label for="title">Títol del llibre</label>
-				<input id="title" name="title" type="text" placeholder="Escriu el títol" required>
-			</div>
-			<button type="submit" id="btnAfegir">Afegir al catàleg</button>
-			<p id="message" role="status" aria-live="polite"></p>
-		</form>
-		<div class="field"><ul id="llibreria"></ul></div>
-		<script src="./script.js"></script>
-	</main>
+        <!-- COLUMNA ESQUERRA: FORMULARI -->
+        <section class="col-12 col-md-5">
+            <div class="symbol" aria-hidden="true">📚</div>
+            <p class="eyebrow">Biblioteca · Catàleg</p>
+            <h1>Afegir un llibre</h1>
+            <p class="description">
+                Introdueix les dades del llibre per incorporar-lo al catàleg.
+            </p>
+
+            <form id="book-form">
+                <div class="field">
+                    <label for="isbn">ISBN</label>
+                    <input id="isbn" name="isbn" type="text" placeholder="Ex.: 9788499301234" autocomplete="off" required>
+                    <p class="hint">ISBN de 10 o 13 caràcters.</p>
+                </div>
+
+                <div class="field">
+                    <label for="title">Títol del llibre</label>
+                    <input id="title" name="title" type="text" placeholder="Escriu el títol" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="btnAfegir"> Afegir al catàleg </button>
+                <p id="message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- COLUMNA DRETA: LLIBRES -->
+        <section class="col-12 col-md-7">
+            <h2 class="h4 mb-3">Llibres disponibles</h2>
+
+            <div class="catalog-scroll overflow-auto">
+                <ul class="list-unstyled mb-0" id="llibreria"></ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="./script.js"></script>
+</main>
 </body>
 </html>

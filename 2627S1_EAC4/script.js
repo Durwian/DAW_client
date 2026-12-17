@@ -3,6 +3,7 @@ let isbnInput = document.getElementById('isbn');
 let titolInput = document.getElementById('title');
 let formulari = document.getElementById('book-form');
 let btnAfegir = document.getElementById('btnAfegir');
+let btnEliminar = document.getElementById('btnEliminar');
 let llistaLlibres = document.getElementById('llibreria');
 let llibreria = [];
 window.onload = function() {
@@ -17,10 +18,10 @@ formulari.addEventListener("submit", async (event) => {
         'title': titolInput.value,
     };
 
-    console.log("Llibre que s'enviarà:", llibre);
+    console.log("Llibre que s'envia:", llibre);
 
     try{
-        let resultat = crearLlibre(llibre);
+        let resultat = await crearLlibre(llibre);
         console.log("Llibre creat:  ", resultat)
     }catch(err){
         throw err;
@@ -29,9 +30,6 @@ formulari.addEventListener("submit", async (event) => {
     isbnInput.textContent = "";
     titolInput.textContent = "";
 
-    llistaLlibres.innerHTML = "";
-
-    obtenirLlibres();
 });
 
 
@@ -46,24 +44,45 @@ async function obtenirLlibres(){
 
         let llibres = await resposta.json();
 
-
         for(let llibre of llibres){
             let li = document.createElement('li');
-            li.innerHTML = `
-                <div><b>ISBN:</b> ${llibre.isbn}
-                <p><b>Títol:</b> ${llibre.title}</p>
-                   
-            `;
-            li.innerHTML += llibre.available = 1 ? `<button commandfor=btnLlibre${llibre.id} command="accioLlibre" value="agafar">Agafar</button>` : `<button>No disponible</button>`;
-            li.innerHTML += `<button commandfor=btnLlibre${llibre.id} command="accioLlibre" value="eliminar">Eliminar</button></div>`;
+            li.classList.add('card');
 
+            li.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center gap-3">
+
+                    <div>
+                        <b>ISBN:</b> ${llibre.isbn}
+                        <p class="mb-0"><b>Títol:</b> ${llibre.title}</p>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2">
+                        ${llibre.available == 1
+                            ? `<button type="button" class="btn btn-primary btn-sm" onclick="canviarDisponibilitat(${llibre.id})">
+                                Préstec
+                            </button>`
+                            : `<button type="button" class="btn btn-secondary btn-sm" onclick="canviarDisponibilitat(${llibre.id})">
+                                Retorn
+                            </button>`
+                        }
+
+                        <button type="button" class="btn btn-danger btn-sm"
+                            onclick="eliminarLlibre(${llibre.id})">
+                            Eliminar
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+            llistaLlibres.append(li);
             llibre = {
-                'isbn': llibre.isbn,
+                'isbn': llibre.isbn,    
                 'titol': llibre.title,
                 'disponible': llibre.available,
             };
             llibreria.push(llibre);
-            llistaLlibres.append(li);
+           
         }
         
         console.log(llibreria);
@@ -82,6 +101,9 @@ async function crearLlibre(llibre) {
     });
     if (!resposta.ok) throw new Error(`Error HTTP: ${resposta.status}`);
     return await resposta.json();
+
+    await renderitzarLlista();
+
   } catch (error) {
     console.error('Error en crear llibre:', error);
     throw error;
@@ -90,18 +112,62 @@ async function crearLlibre(llibre) {
 
 async function eliminarLlibre(id) {
     try{
-        const resposta = await fetch(URL += `/` + id,{
-            method: 'DELETE',
-        }) 
+        const resposta = await fetch(`${URL}/${id}`,{
+            method: 'DELETE'
+        });
+         
         if(!resposta.ok){
             throw new Error(`Error HTTP: ${resposta.status}`);
         }
-        let data = resp.json();
-        
-    }catch(err){
-        throw err;
+
+        console.log("llibre eliminat amb IBAN: ", id );
+
+        await renderitzarLlista();
+
+    } catch (err) {
+        console.error('No s\'ha pogut eliminar el llibre:', err);
     }
 }
 
 
+async function canviarDisponibilitat(id){
+    try{
+        let resllibres = await fetch(URL);
+        
+        if (!resllibres.ok) {
+            throw new Error(`Error HTTP: ${resllibres.status}`);
+        }
+        
+        let llibres = await resllibres.json();
+        let llibreActualitzat;
+        
+        for(let llibre of llibres){
+            if(llibre.id === id){
+                llibre.available = llibre.available === 0 ? 1 : 0;
+                llibreActualitzat = llibre;
+                break;
+            }
+        }
 
+        let resposta = await fetch(`${URL}/${id}`,{
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({available: llibreActualitzat.available}),
+        });
+
+        if(!resposta.ok){
+            throw new Error(`Error HTTP: ${resposta.status}`);
+        }
+
+        console.log("Llibre :", llibreActualitzat.title, llibreActualitzat.available = 0 ? ", en préstec." : ", retornat i ara disponible.");
+
+        await renderitzarLlista();
+    }catch(err){
+        console.error('No s\'ha pogut veure la disponibilitat del llibre per: ', err);
+    }
+}
+
+async function renderitzarLlista(){
+    llistaLlibres.innerHTML = "";
+    await obtenirLlibres();
+}
