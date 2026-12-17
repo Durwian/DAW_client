@@ -53,7 +53,7 @@ async function obtenirLlibres(){
 
                     <div>
                         <b>ISBN:</b> ${llibre.isbn}
-                        <p class="mb-0"><b>Títol:</b> ${llibre.title}</p>
+                        <p class="mb-0 ${llibre.available === 0 ? "text-decoration-line-through" : ""}"><b>Títol:</b> ${llibre.title}</p>
                     </div>
 
                     <div class="d-flex flex-column gap-2">
@@ -168,6 +168,12 @@ async function canviarDisponibilitat(id){
 }
 
 async function renderitzarLlista(){
+    document.querySelectorAll('button').forEach((boto) => {
+        boto.addEventListener('click', (e) => {
+            e.target.classList.add("pow");
+        });
+    });
     llistaLlibres.innerHTML = "";
     await obtenirLlibres();
 }
+
