@@ -45,5 +45,11 @@
 			cursor: pointer;
 		}
 		button:hover { background: #1d4d35; }
+		li button{
+			background: #4576c1  ;
+			max-width: 50px;
+			grid-column:2;
+			margin:0;
+		}
 		#message { min-height: 20px; margin: 14px 0 0; color: #286044; font-size: 14px; }
 		@media (max-width: 480px) { main { padding: 28px 22px; } }
